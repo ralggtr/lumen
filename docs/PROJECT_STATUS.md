@@ -1,19 +1,21 @@
 # Project status — Cycle 01
 
-Date: 2026-12-29. Scope: M0 and M1 only. Product owner: @rolandolopez_gtr.
+Updated: 2026-12-30. Scope: M0 and M1 only. Product owner: @rolandolopez_gtr.
+
+The [engineering roadmap](ROADMAP.md) records the M0–M8 sequence, acceptance gates and future amplifier/DSP research. This status document records implementation evidence. Only M0/M1 implementation is authorized.
 
 **M0 has a working, tested same-rate NAM rendering slice. M1 is a compiled, launch-tested prototype, not acceptance-complete.** Do not infer physical guitar validation, hard real-time compliance or commercial readiness from successful engine tests.
 
 ## Reference availability
 
-All four requested files were absent; the folders were empty:
+At initialization, all four requested files were absent. On 2026-12-30 the owner supplied the UI mockup; current availability:
 
 - `references/architecture/LUMEN-Architecture.pdf`
 - `references/architecture/LUMEN-Roadmap.pdf`
-- `references/design/lumen-reference.png`
+- `references/design/lumen-reference.png` — now supplied, saved unchanged and visually reviewed
 - `references/schematics/boogie_triaxis.pdf`
 
-No PDF, image or schematic was available to review. The written user brief is the specification for this cycle. Reconcile these documents when supplied; do not invent requirements or TriAxis circuit behavior. Local models/IR/recording directories were initially empty.
+Architecture/roadmap PDFs and the schematic remain unavailable. The written brief and supplied graphical mockup are the available specifications. Reconcile missing documents when supplied; do not invent TriAxis circuit behavior. Local models/IR/recording directories were initially empty.
 
 ## Implemented
 
@@ -76,7 +78,7 @@ The benchmark reports engine processing-period utilization, not total applicatio
 2. **Streaming NAM SRC not implemented.** Model/input/device rates must match; unknown rates fail. 44.1/48/96 kHz engine tests use fixtures declared at each respective rate. Do not claim a 48 kHz capture runs correctly at 44.1/96 kHz.
 3. Advanced NAM architectures/configurations explicitly unsupported; model file fuzzing and broader corpus tests remain. No production-size guitar model performance claim.
 4. Hardware/permission interaction, guitar throughput, output routing, disconnect recovery and 30-minute playing acceptance are unverified. GUI/device concurrency stress and ThreadSanitizer remain pending.
-5. UI is a functional native editor based on the written color direction. No tolex/brushed-metal assets, final GUI, Vue/WebView, presets or persistence. Model swaps briefly interrupt audio; no crossfade between entire graphs.
+5. UI now follows the supplied mockup using procedural tolex, chrome rack borders, silver rotary controls, amber readouts and mint indicators. It is an M1 adaptation with functional controls only; the full preamp/power-amp/FX/preset layout and Vue/WebView remain future work. Model swaps briefly interrupt audio; no crossfade between entire graphs.
 6. Renderer is in-memory, mono input, ten-minute maximum, stereo float output, input-length tail truncation. IR limit two seconds; conversion boundary policy documented. Sample-rate mismatch conversion is not hidden in the renderer.
 7. Device adapter currently resides with the UI component. Extract a service when replacing the strict callback boundary; do not build a speculative framework first.
 8. Model/IR distribution rights, JUCE commercial basis, complete linked-code licence inventory, signing and notarization are not resolved. No project licence selected.
@@ -89,3 +91,9 @@ First obtain an owner-approved guitar capture and cabinet (if needed), select ma
 ## Final self-review
 
 Reviewed engine boundaries, model validation, allocation paths, parameter/thread ownership, graph lifetime, failure preservation, dependency licensing and test coverage. Fixed static-registration linking, moved resource preparation to a worker, restored buffers on reset-after-release, made release free processing scratch storage, bounded chunk offset progression, and validated IR source rates before conversion. Added regression coverage for lifecycle reuse. Upstream device locks, blocked ASan and hardware acceptance remain explicit gaps rather than claimed successes.
+
+## M1 skin update — 2026-12-30
+
+Adapted the supplied mockup to the actual M1 controls in three rack sections: Neural Amplifier, Cabinet Studio, Audio & Output. Added a separate Audio Settings window, segmented input/output meters, editable amber gain readouts, silver knobs, mint selected states, textured frames and the required design credit. The editor scales with window size and retains existing signal routing and parameter bindings. Skin and meter presentation are separate from DSP.
+
+Validation: native ARM64 Release rebuild passed; CTest 5/5 passed. Rendered and visually reviewed actual component snapshots at 1200×750 and 960×600, both at 2× resolution, plus audio-settings content. Fixed initial readout styling and status-message encoding found during that review. UI snapshots are ignored local artifacts (`local/results/lumen-skin.png`, `lumen-skin-small.png`, `lumen-audio-settings.png`). Hardware interaction acceptance remains pending; screenshots do not prove audio performance.

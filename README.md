@@ -2,7 +2,7 @@
 
 Independent guitar amplifier platform. **Concept and Design by @rolandolopez_gtr**.
 
-Cycle 01 provides a portable C++20 NAM engine, offline WAV renderer and native ARM64 JUCE standalone prototype. M0's supported-rate path is working; M1 is not acceptance-complete. See [project status](docs/PROJECT_STATUS.md) for evidence and outstanding gates.
+Cycle 01 provides a portable C++20 NAM engine, offline WAV renderer and native ARM64 JUCE standalone prototype with a rack-style skin based on the supplied mockup. M0's supported-rate path is working; M1 is not acceptance-complete. See the [engineering roadmap](docs/ROADMAP.md) for the M0–M8 direction and acceptance gates, and [project status](docs/PROJECT_STATUS.md) for current evidence and outstanding work.
 
 ```sh
 export PATH="$PWD/local/tooling/bin:$PATH"
@@ -30,7 +30,7 @@ Supported models: mono LSTM and classic WaveNet with a declared sample rate matc
 | `tools/offline-renderer`, `tools/benchmarks` | CLI rendering, end-to-end smoke checks, timing |
 | `tests` | Engine matrix, official-API comparison, allocation checks |
 | `docs`, `docs/decisions` | Architecture, validation, decisions, handoff |
-| `references` | Owner-supplied specifications (currently empty) |
+| `references` | Owner-supplied specifications (UI mockup now available) |
 | `local`, `build` | Ignored assets/tooling/results and build outputs |
 
-[Architecture](docs/ARCHITECTURE.md) · [Testing and guitar checklist](docs/TESTING.md) · [Model compatibility](docs/MODELS.md) · [Real-time constraints](docs/REALTIME_CONSTRAINTS.md) · [Third-party licensing](docs/THIRD_PARTY_LICENSES.md)
+[Engineering roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Testing and guitar checklist](docs/TESTING.md) · [Model compatibility](docs/MODELS.md) · [Real-time constraints](docs/REALTIME_CONSTRAINTS.md) · [Third-party licensing](docs/THIRD_PARTY_LICENSES.md)
