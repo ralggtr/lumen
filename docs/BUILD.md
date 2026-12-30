@@ -72,3 +72,16 @@ ctest --preset sanitize
 AddressSanitizer and UndefinedBehaviorSanitizer instrument engine/NAM and CLI code. On the observed macOS 27.2.1 / Apple Clang 17 environment, the ASan runtime hangs before main even for an empty program. ASan execution is blocked, not passed. The `ubsan` preset selects UndefinedBehaviorSanitizer alone; use the same configure overrides and replace `sanitize` with `ubsan` in commands above. Allocation interposition is deliberately separate from sanitizers. The sanitize preset omits the GUI. ThreadSanitizer/device concurrency testing remains pending. macOS ARM64 presets are primary; portable source has not yet been built on Windows/Linux. Benchmarks currently use POSIX `getrusage`.
 
 Optional source formatting used project-local `clang-format==21.1.8` (`local/tooling/bin/pip install clang-format==21.1.8`).
+
+## UI review snapshots
+
+The native app can render its actual component tree to a local PNG for visual review without capturing the desktop or requesting microphone access. These commands start muted and exit after writing:
+
+```sh
+mkdir -p local/results
+build/release/Lumen_artefacts/Release/LUMEN.app/Contents/MacOS/LUMEN --ui-preview local/results/lumen-skin.png
+build/release/Lumen_artefacts/Release/LUMEN.app/Contents/MacOS/LUMEN --ui-preview local/results/lumen-skin-small.png --ui-small
+build/release/Lumen_artefacts/Release/LUMEN.app/Contents/MacOS/LUMEN --ui-preview local/results/lumen-audio-settings.png --ui-settings
+```
+
+Preview output is 2× resolution. `--ui-small` uses a 960×600 component; normal content starts at 1200×750. `--ui-settings` exercises settings-window creation and teardown. This verifies rendering/lifetime paths, not mouse/keyboard or physical-device acceptance.

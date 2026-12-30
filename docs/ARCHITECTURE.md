@@ -1,5 +1,7 @@
 # Architecture — Cycle 01
 
+See [ROADMAP.md](ROADMAP.md) for milestone sequencing and proposed future amplifier routing. The graph below describes the current implementation.
+
 The engine owns one independent mono NAM instance and optional mono cabinet convolution. Input trim precedes NAM; output trim follows cabinet. The resulting mono signal is duplicated to stereo. This is dual mono, not spatial stereo. True bypass routes sanitized mono input to both outputs at unity, ignoring both trims; transitions crossfade for 10 ms while inference/convolution continue running to retain state.
 
 ```mermaid
@@ -36,7 +38,9 @@ The UI has separate physical-channel enable controls in the JUCE selector and fi
 
 ## Limits and architectural concerns
 
-The reference PDFs, image and schematic were absent; no architectural or schematic conclusions can be attributed to them. UI styling implements the written charcoal/silver/mint/amber direction, not an inspected image.
+The reference PDFs and schematic remain absent; no architectural or schematic conclusions can be attributed to them. The owner supplied the original graphical mockup on 2026-12-30 (references/design/lumen-reference.png). The native editor now follows its textured rack panels, chrome borders, silver controls, mint accents and amber readouts. Functional M1 sections are Neural Amplifier, Cabinet Studio, and Audio & Output. Audio device configuration opens in a separate owned window. No programmable preamp, power amp, preset or effects controls are simulated.
+
+Skin.h contains presentation-only look-and-feel drawing, a cached procedural tolex texture and segmented meters. Main maps a 1280×800 logical layout into a resizable window; JUCE handles high-DPI rendering and transformed hit testing. Meter decay is presentation-only. The skin outlives its controls, and the settings window closes before the device manager is destroyed. The original mockup is a design reference, not a bitmap UI overlay or a runtime dependency.
 
 Known upstream blocking locks in JUCE AudioDeviceManager/CoreAudio mean the complete device path does not yet satisfy the strict no-blocking acceptance gate. Our process callback and shared engine add no locks. Resolving that boundary is an M1 task, not grounds to claim acceptance or silently fork a device backend. See REALTIME_CONSTRAINTS.
 

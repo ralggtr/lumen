@@ -22,8 +22,8 @@ At 48 kHz/64 frames, period = 1,333.33 µs. This is neither analog round-trip la
 
 ## First guitar sound
 
-1. Use headphones/monitors connected to the intended interface. Turn listening volume down, disable unintended software/direct-monitor loops, and connect guitar to a Hi-Z input. Start LUMEN; monitoring is off and output trim defaults to -24 dB.
-2. Click Enable audio input and grant macOS permission. If denied, enable LUMEN under System Settings → Privacy & Security → Microphone. Choose the interface, enable the guitar channel and a stereo output pair. Choose first/second enabled input as appropriate.
+1. Use headphones/monitors connected to the intended interface. Turn listening volume down, disable unintended software/direct-monitor loops, and connect guitar to a Hi-Z input. Start LUMEN; monitoring is off and MASTER OUT defaults to -24 dB.
+2. Click Enable audio input and grant macOS permission. If denied, enable LUMEN under System Settings → Privacy & Security → Microphone. Open AUDIO SETTINGS, choose the interface, and enable the guitar channel and a stereo output pair. Choose first/second enabled input as appropriate.
 3. Select the model's actual sample rate (48 kHz for the local upstream examples). Start at 128/256 frames; later try 64. Load an authorized mono NAM model. Confirm its displayed name and ready status.
 4. For an amplifier-only capture, select that classification and load an authorized mono IR; otherwise leave cabinet unloaded/bypassed. Do not assume `gear_type=amp` means cabinet-free.
 5. Start with input drive at 0 dB and output at -24 dB. Enable Monitor and slowly raise listening level. Check input/output meters and avoid ADC clipping. **True bypass ignores both trims**, so lower the interface's physical listening level before comparing it.
@@ -44,3 +44,5 @@ Record OS/build/model/IR hashes, provenance, interface/driver, sample rate, buff
 Repeat tonal evaluation with expansive clean, edge-of-breakup, expressive drive, smooth lead and articulate high-gain captures. A model that does not clean up must not be “fixed” with automatic compensation. Compare level-matched listening manually while retaining raw input-drive calibration. Note that current abrupt device stop/emergency mute can click; never classify that as a tonal DSP property.
 
 Acceptance requires no crashes/dropouts/non-finite output, useful device selection and safe failure recovery, and the owner's musical sign-off. Actual guitar processing, microphone permission interaction, disconnected-device behavior and this uninterrupted 30-minute session have not been verified by the agent. The known upstream lock gate must also be resolved before M1 completion.
+
+UI visual review: normal and small-window 2× component snapshots and the separate settings window were inspected after the mockup-based skin update. Check keyboard focus, editable gain values, file chooser cancellation, long names/errors and resizing on the target display during the manual session.
